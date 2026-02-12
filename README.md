@@ -125,7 +125,7 @@ Puis activer le module dans l'interface (étape 3).
 
 ## Prérequis
 
-- Dolibarr >= 18.0
+- Dolibarr >= 18.0 (testé jusqu'à 22.0.4)
 - Module Factures activé
 - Au moins un template email de type "Envoi facture" configuré
 
