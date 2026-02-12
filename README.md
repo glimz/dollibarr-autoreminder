@@ -110,6 +110,8 @@ Chaque envoi est tracé dans l'agenda de la facture pour éviter les doublons.
 
 > **Vérification** : pour vérifier que le cron fonctionne, allez dans **Accueil > Configuration > Tâches planifiées** et vérifiez que la tâche **InvoiceReminder** est active avec une date de prochaine exécution.
 
+> **Fréquence** : par défaut, la tâche s'exécute une fois par jour. Vous pouvez modifier cette fréquence dans **Accueil > Configuration > Tâches planifiées** en cliquant sur la tâche InvoiceReminder.
+
 
 ## Installation pour développeurs
 
