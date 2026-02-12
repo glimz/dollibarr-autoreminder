@@ -26,60 +26,107 @@ Module Dolibarr pour l'envoi automatique des factures et la relance des impayés
 
 Les deux fonctionnalités sont déclenchées par une **tâche cron** quotidienne configurée automatiquement à l'activation du module.
 
-## Prérequis
 
-- Dolibarr >= 18.0
-- Module Factures activé
-- Au moins un template email de type "facture_send" configuré (Accueil > Configuration > Emails > Modèles d'emails)
+## Installation pas à pas
 
-## Installation
+### Étape 1 : Télécharger le module
 
-### Depuis une archive ZIP
+Téléchargez l'archive ZIP du module depuis [la page du projet](https://framagit.org/Steph501/dolibarr-mod-invoicereminder/-/archive/main/dolibarr-mod-invoicereminder-main.zip).
 
-1. Télécharger l'archive du module
-2. Dans Dolibarr : Accueil > Configuration > Modules > Déployer un module externe
-3. Uploader le fichier ZIP
+### Étape 2 : Installer le module dans Dolibarr
 
-### Depuis Git
+1. Connectez-vous à Dolibarr en tant qu'**administrateur**
+2. Allez dans **Accueil > Configuration > Modules/Applications**
+3. Cliquez sur l'onglet **Déployer/Installer un module externe**
+4. Cliquez sur **Choisir un fichier**, sélectionnez le ZIP téléchargé
+5. Cliquez sur **Envoyer**
+
+Dolibarr décompresse le module dans le répertoire `custom` automatiquement.
+
+### Étape 3 : Activer le module
+
+1. Restez dans **Accueil > Configuration > Modules/Applications**
+2. Dans la section **Modules financiers (Compta/trésorerie)**, repérez **Invoice Reminder**
+3. Cliquez sur le bouton **Activer** (interrupteur à droite)
+
+Le module crée automatiquement sa table en base de données et enregistre une tâche cron quotidienne.
+
+### Étape 4 : Préparer vos templates email
+
+Avant de configurer le module, vous devez créer les modèles d'email qui seront utilisés pour l'envoi et les relances.
+
+1. Allez dans **Accueil > Configuration > Emails > Modèles d'emails**
+2. Créez un ou plusieurs modèles de type **Envoi facture** (`facture_send`)
+3. Rédigez le sujet et le corps du mail pour chaque usage :
+   - Un modèle pour l'envoi initial de la facture (F1)
+   - Un modèle par niveau de relance souhaité (F2), par exemple :
+     - "Rappel amical" (relance préventive)
+     - "Relance formelle" (première relance)
+     - "Mise en demeure" (dernière relance)
+
+> **Astuce** : dans le corps du mail, vous pouvez utiliser les variables de substitution Dolibarr (`__REF__`, `__AMOUNT__`, `__CUSTOMER_NAME__`, etc.).
+
+### Étape 5 : Configurer le module
+
+1. Allez dans **Accueil > Configuration > Modules/Applications**
+2. Sur la ligne **Invoice Reminder**, cliquez sur l'icône **⚙ Configurer**
+
+#### Envoi automatique (F1)
+
+| Paramètre | Description |
+|-----------|-------------|
+| Activer l'envoi automatique | Active/désactive l'envoi des factures à la validation |
+| Modèle d'email pour l'envoi | Sélectionnez le template créé à l'étape 4 |
+
+#### Relance des impayés (F2)
+
+| Paramètre | Description |
+|-----------|-------------|
+| Activer les relances automatiques | Active/désactive les relances |
+| Inclure les factures partiellement payées | Si activé, relance aussi les factures avec un paiement partiel |
+
+Puis ajoutez vos **paliers de relance** dans le tableau en bas :
+
+- Indiquez le **délai en jours** par rapport à la date d'échéance
+- Sélectionnez le **template email** correspondant
+- Cliquez sur **Ajouter un palier**
+
+**Exemples de paliers :**
+
+| Délai | Template | Effet |
+|-------|----------|-------|
+| -5 jours | Rappel amical | Envoyé 5 jours **avant** l'échéance |
+| +15 jours | Relance formelle | Envoyé 15 jours **après** l'échéance |
+| +30 jours | Mise en demeure | Envoyé 30 jours **après** l'échéance |
+
+### C'est prêt !
+
+Le module fonctionne de manière autonome via la tâche cron. À chaque exécution :
+
+- **F1** envoie les factures validées qui n'ont pas encore été envoyées
+- **F2** envoie les relances pour les factures impayées dont le délai est atteint
+
+Chaque envoi est tracé dans l'agenda de la facture pour éviter les doublons.
+
+> **Vérification** : pour vérifier que le cron fonctionne, allez dans **Accueil > Configuration > Tâches planifiées** et vérifiez que la tâche **InvoiceReminder** est active avec une date de prochaine exécution.
+
+
+## Installation pour développeurs
 
 ```shell
 cd /chemin/vers/dolibarr/htdocs/custom
 git clone https://framagit.org/Steph501/dolibarr-mod-invoicereminder.git invoicereminder
 ```
 
-### Activation
+Puis activer le module dans l'interface (étape 3).
 
-1. Se connecter en tant qu'administrateur
-2. Aller dans Configuration > Modules
-3. Chercher "Invoice Reminder" et l'activer
 
-## Configuration
+## Prérequis
 
-Après activation, aller dans **Configuration > Modules > Invoice Reminder > Settings**.
+- Dolibarr >= 18.0
+- Module Factures activé
+- Au moins un template email de type "Envoi facture" configuré
 
-### Envoi automatique (F1)
-
-| Paramètre | Description |
-|-----------|-------------|
-| Activer l'envoi automatique | Active/désactive F1 |
-| Modèle d'email pour l'envoi | Template Dolibarr utilisé pour l'envoi |
-
-### Relance des impayés (F2)
-
-| Paramètre | Description |
-|-----------|-------------|
-| Activer les relances automatiques | Active/désactive F2 |
-| Inclure les factures partiellement payées | Relance aussi les factures avec paiement partiel |
-
-#### Paliers de relance
-
-Ajouter autant de paliers que nécessaire :
-
-| Délai | Template | Effet |
-|-------|----------|-------|
-| -5 jours | Rappel amical | 5 jours **avant** l'échéance |
-| +15 jours | Relance formelle | 15 jours **après** l'échéance |
-| +30 jours | Mise en demeure | 30 jours **après** l'échéance |
 
 ## Licence
 
