@@ -1,0 +1,53 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleInvoiceReminderName'
+ModuleInvoiceReminderName = Relance Factures
+# Module description 'ModuleInvoiceReminderDesc'
+ModuleInvoiceReminderDesc = Envoi automatique des factures et gestion des relances. Envoie les factures validées par email et planifie les relances automatiques pour les factures impayées.
+
+#
+# Admin page
+#
+InvoiceReminderSetup = Configuration Relance Factures
+Settings = Paramètres
+InvoiceReminderSetupPage = Configurez l'envoi automatique des factures et les paramètres de relance.
+
+# Section 1 - Envoi des factures validées
+InvoiceReminderSendTitle = Envoi automatique des factures validées
+InvoiceReminderSendDesc = Envoie automatiquement par email les factures dès qu'elles sont validées. Le PDF de la facture est joint au message. Chaque facture n'est envoyée qu'une seule fois.
+INVOICEREMINDER_SEND_ENABLED = Activer l'envoi automatique
+INVOICEREMINDER_SEND_TEMPLATE = Modèle d'email pour l'envoi
+InvoiceReminderSendTemplateHelp = Sélectionnez le modèle d'email à utiliser pour l'envoi automatique des factures validées aux clients.
+
+# Section 2 - Relance des factures impayées
+InvoiceReminderRemindTitle = Relance des factures impayées
+InvoiceReminderRemindDesc = Envoie automatiquement des emails de relance pour les factures impayées, selon les paliers configurés ci-dessous.
+INVOICEREMINDER_REMIND_ENABLED = Activer les relances automatiques
+InvoiceReminderRemindSettingsSubtitle = Paramètres généraux
+INVOICEREMINDER_REMIND_PARTIAL = Inclure les factures partiellement payées
+InvoiceReminderRemindPartialHelp = Si activé, les relances concernent aussi les factures ayant reçu un paiement partiel. Si désactivé, seules les factures sans aucun paiement reçu sont relancées.
+
+#
+# About page
+#
+About = À propos
+InvoiceReminderAbout = À propos de Relance Factures
+InvoiceReminderAboutPage = Page à propos de Relance Factures
+
+#
+# Home page
+#
+InvoiceReminderArea = Relance Factures
+
+# Section 2 - Paliers de relance
+InvoiceReminderLevelTitle = Paliers de relance
+InvoiceReminderLevelDesc = Configurez les paliers de relance. Chaque palier définit un délai par rapport à la date d'échéance et un modèle d'email à envoyer. Valeur positive = après échéance (relance), négative = avant échéance (préventif).
+InvoiceReminderLevelDelay = Délai (jours)
+InvoiceReminderLevelTemplate = Template email
+InvoiceReminderLevelAdd = Ajouter un palier
+InvoiceReminderLevelConfirmDelete = Confirmer la suppression de ce palier ?
+InvoiceReminderLevelNone = Aucun palier configuré. Les relances ne seront pas envoyées.

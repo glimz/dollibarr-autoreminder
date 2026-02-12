@@ -1,0 +1,53 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleInvoiceReminderName'
+ModuleInvoiceReminderName = Invoice Reminder
+# Module description 'ModuleInvoiceReminderDesc'
+ModuleInvoiceReminderDesc = Automatic invoice sending and reminder management. Sends validated invoices by email and schedules automatic reminders for unpaid invoices.
+
+#
+# Admin page
+#
+InvoiceReminderSetup = Invoice Reminder setup
+Settings = Settings
+InvoiceReminderSetupPage = Configure automatic invoice sending and reminder settings.
+
+# Section 1 - Sending validated invoices
+InvoiceReminderSendTitle = Automatic sending of validated invoices
+InvoiceReminderSendDesc = Automatically sends invoices by email as soon as they are validated. The invoice PDF is attached to the message. Each invoice is sent only once.
+INVOICEREMINDER_SEND_ENABLED = Enable automatic sending
+INVOICEREMINDER_SEND_TEMPLATE = Email template for sending
+InvoiceReminderSendTemplateHelp = Select the email template to use when automatically sending validated invoices to customers.
+
+# Section 2 - Reminders for unpaid invoices
+InvoiceReminderRemindTitle = Reminders for unpaid invoices
+InvoiceReminderRemindDesc = Automatically sends reminder emails for unpaid invoices, based on the levels configured below.
+INVOICEREMINDER_REMIND_ENABLED = Enable automatic reminders
+InvoiceReminderRemindSettingsSubtitle = General settings
+INVOICEREMINDER_REMIND_PARTIAL = Include partially paid invoices
+InvoiceReminderRemindPartialHelp = If enabled, reminders also apply to invoices that received a partial payment. If disabled, only invoices with no payment received are reminded.
+
+#
+# About page
+#
+About = About
+InvoiceReminderAbout = About Invoice Reminder
+InvoiceReminderAboutPage = Invoice Reminder about page
+
+#
+# Home page
+#
+InvoiceReminderArea = Invoice Reminder
+
+# Section 2 - Reminder levels
+InvoiceReminderLevelTitle = Reminder levels
+InvoiceReminderLevelDesc = Configure reminder levels. Each level defines a delay relative to the due date and an email template to send. Positive value = after due date (reminder), negative = before due date (preventive).
+InvoiceReminderLevelDelay = Delay (days)
+InvoiceReminderLevelTemplate = Email template
+InvoiceReminderLevelAdd = Add a level
+InvoiceReminderLevelConfirmDelete = Confirm deletion of this level?
+InvoiceReminderLevelNone = No levels configured. Reminders will not be sent.
