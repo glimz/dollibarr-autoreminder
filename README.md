@@ -31,7 +31,7 @@ Les deux fonctionnalités sont déclenchées par une **tâche cron** quotidienne
 
 ### Étape 1 : Télécharger le module
 
-Téléchargez le fichier **module_invoicereminder-1.0.0.zip** depuis [la page des releases](https://framagit.org/Steph501/dolibarr-mod-invoicereminder/-/releases).
+Téléchargez le fichier **[module_invoicereminder-1.0.0.zip](https://framagit.org/Steph501/dolibarr-mod-invoicereminder/-/raw/main/build/module_invoicereminder-1.0.0.zip)**.
 
 ### Étape 2 : Installer le module dans Dolibarr
 
