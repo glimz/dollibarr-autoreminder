@@ -173,7 +173,11 @@ class modInvoiceReminder extends DolibarrModules
 		// Example: $this->const=array(1 => array('INVOICEREMINDER_MYNEWCONST1', 'chaine', 'myvalue', 'This is a constant to add', 1),
 		//                             2 => array('INVOICEREMINDER_MYNEWCONST2', 'chaine', 'myvalue', 'This is another constant to add', 0, 'current', 1)
 		// );
-		$this->const = array();
+		$this->const = array(
+			1 => array('INVOICEREMINDER_SEND_ENABLED', 'chaine', '0', 'Enable automatic sending of validated invoices', 0, 'current', 1),
+			2 => array('INVOICEREMINDER_REMIND_ENABLED', 'chaine', '0', 'Enable automatic reminders for unpaid invoices', 0, 'current', 1),
+			3 => array('INVOICEREMINDER_REMIND_PARTIAL', 'chaine', '0', 'Include partially paid invoices in reminders', 0, 'current', 1),
+		);
 
 		// Some keys to add into the overwriting translation tables
 		/*$this->overwrite_translation = array(
