@@ -18,9 +18,9 @@
  */
 
 /**
- * \file    invoicereminder/admin/about.php
- * \ingroup invoicereminder
- * \brief   About page of module InvoiceReminder.
+ * \file    autoreminder/admin/about.php
+ * \ingroup autoreminder
+ * \brief   About page of module AutoReminder.
  */
 
 // Load Dolibarr environment
@@ -58,7 +58,7 @@ if (!$res) {
 // Libraries
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php';
-require_once '../lib/invoicereminder.lib.php';
+require_once '../lib/autoreminder.lib.php';
 
 /**
  * @var Conf $conf
@@ -69,7 +69,7 @@ require_once '../lib/invoicereminder.lib.php';
  */
 
 // Translations
-$langs->loadLangs(array("errors", "admin", "invoicereminder@invoicereminder"));
+$langs->loadLangs(array("errors", "admin", "autoreminder@autoreminder"));
 
 // Access control
 if (!$user->admin) {
@@ -95,9 +95,9 @@ $backtopage = GETPOST('backtopage', 'alpha');
 $form = new Form($db);
 
 $help_url = '';
-$title = "InvoiceReminderSetup";
+$title = "AutoReminderSetup";
 
-llxHeader('', $langs->trans($title), $help_url, '', 0, 0, '', '', '', 'mod-invoicereminder page-admin_about');
+llxHeader('', $langs->trans($title), $help_url, '', 0, 0, '', '', '', 'mod-autoreminder page-admin_about');
 
 // Subheader
 $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1').'">'.$langs->trans("BackToModuleList").'</a>';
@@ -105,11 +105,11 @@ $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/module
 print load_fiche_titre($langs->trans($title), $linkback, 'title_setup');
 
 // Configuration header
-$head = invoicereminderAdminPrepareHead();
-print dol_get_fiche_head($head, 'about', $langs->trans($title), 0, 'invoicereminder@invoicereminder');
+$head = autoreminderAdminPrepareHead();
+print dol_get_fiche_head($head, 'about', $langs->trans($title), 0, 'autoreminder@autoreminder');
 
-dol_include_once('/invoicereminder/core/modules/modInvoiceReminder.class.php');
-$tmpmodule = new modInvoiceReminder($db);
+dol_include_once('/autoreminder/core/modules/modAutoReminder.class.php');
+$tmpmodule = new modAutoReminder($db);
 print $tmpmodule->getDescLong();
 
 // Page end

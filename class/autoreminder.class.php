@@ -16,9 +16,9 @@
  */
 
 /**
- * \file    class/invoicereminder.class.php
- * \ingroup invoicereminder
- * \brief   Business class for InvoiceReminder module
+ * \file    class/autoreminder.class.php
+ * \ingroup autoreminder
+ * \brief   Business class for AutoReminder module
  */
 
 require_once DOL_DOCUMENT_ROOT.'/compta/facture/class/facture.class.php';
@@ -29,9 +29,9 @@ require_once DOL_DOCUMENT_ROOT.'/core/class/CMailFile.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formmail.class.php';
 
 /**
- * Class InvoiceReminder
+ * Class AutoReminder
  */
-class InvoiceReminder
+class AutoReminder
 {
 	/**
 	 * @var DoliDB Database handler
@@ -51,12 +51,12 @@ class InvoiceReminder
 	/**
 	 * Action code for invoice sending tracking
 	 */
-	const ACTION_SEND = 'AC_INVOICEREMINDER_SEND';
+	const ACTION_SEND = 'AC_AUTOREMINDER_SEND';
 
 	/**
 	 * Action code prefix for reminder tracking (suffixed with level rowid)
 	 */
-	const ACTION_REMIND_PREFIX = 'AC_INVOICEREMINDER_REMIND_';
+	const ACTION_REMIND_PREFIX = 'AC_AUTOREMINDER_REMIND_';
 
 	/**
 	 * Constructor
@@ -84,7 +84,7 @@ class InvoiceReminder
 		dol_syslog(__METHOD__." start", LOG_INFO);
 
 		// F1 : Envoi automatique des factures validées
-		if (getDolGlobalString('INVOICEREMINDER_SEND_ENABLED')) {
+		if (getDolGlobalString('AUTOREMINDER_SEND_ENABLED')) {
 			$result = $this->sendValidatedInvoices();
 			if ($result < 0) {
 				$error++;
@@ -92,7 +92,7 @@ class InvoiceReminder
 		}
 
 		// F2 : Relance des factures impayées
-		if (getDolGlobalString('INVOICEREMINDER_REMIND_ENABLED')) {
+		if (getDolGlobalString('AUTOREMINDER_REMIND_ENABLED')) {
 			$result = $this->sendReminders();
 			if ($result < 0) {
 				$error++;
@@ -115,7 +115,7 @@ class InvoiceReminder
 
 		$langs->load('bills');
 
-		$templateId = getDolGlobalString('INVOICEREMINDER_SEND_TEMPLATE');
+		$templateId = getDolGlobalString('AUTOREMINDER_SEND_TEMPLATE');
 		if (empty($templateId)) {
 			$this->output .= "F1: No email template configured for sending.\n";
 			dol_syslog(__METHOD__." No email template configured", LOG_WARNING);
@@ -372,13 +372,13 @@ class InvoiceReminder
 		// 2. Requete factures impayees
 		$sql = "SELECT DISTINCT f.rowid";
 		$sql .= " FROM ".MAIN_DB_PREFIX."facture as f";
-		if (!getDolGlobalString('INVOICEREMINDER_REMIND_PARTIAL')) {
+		if (!getDolGlobalString('AUTOREMINDER_REMIND_PARTIAL')) {
 			$sql .= " LEFT JOIN ".MAIN_DB_PREFIX."paiement_facture as pf ON pf.fk_facture = f.rowid";
 		}
 		$sql .= " WHERE f.fk_statut = ".Facture::STATUS_VALIDATED;
 		$sql .= " AND f.paye = 0";
 		$sql .= " AND f.entity IN (".getEntity('invoice').")";
-		if (!getDolGlobalString('INVOICEREMINDER_REMIND_PARTIAL')) {
+		if (!getDolGlobalString('AUTOREMINDER_REMIND_PARTIAL')) {
 			$sql .= " GROUP BY f.rowid";
 			$sql .= " HAVING SUM(pf.amount) IS NULL OR SUM(pf.amount) = 0";
 		}
@@ -484,7 +484,7 @@ class InvoiceReminder
 		global $conf;
 
 		$sql = "SELECT rowid, delay_days, fk_email_template";
-		$sql .= " FROM ".MAIN_DB_PREFIX."invoicereminder_level";
+		$sql .= " FROM ".MAIN_DB_PREFIX."autoreminder_level";
 		$sql .= " WHERE entity = ".((int) $conf->entity);
 		$sql .= " AND active = 1";
 		$sql .= " ORDER BY delay_days ASC";
@@ -520,7 +520,7 @@ class InvoiceReminder
 		$action = new ActionComm($this->db);
 		$action->type_code = 'AC_OTH_AUTO';
 		$action->code = $actionCode;
-		$action->label = 'InvoiceReminder: '.$facture->ref;
+		$action->label = 'AutoReminder: '.$facture->ref;
 		$action->note_private = dol_string_nohtmltag($body);
 		$action->fk_element = $facture->id;
 		$action->elementtype = 'invoice';

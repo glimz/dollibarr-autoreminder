@@ -16,9 +16,9 @@
  */
 
 /**
- * \file    invoicereminder/lib/invoicereminder.lib.php
- * \ingroup invoicereminder
- * \brief   Library files with common functions for InvoiceReminder
+ * \file    autoreminder/lib/autoreminder.lib.php
+ * \ingroup autoreminder
+ * \brief   Library files with common functions for AutoReminder
  */
 
 /**
@@ -26,7 +26,7 @@
  *
  * @return array<array{string,string,string}>
  */
-function invoicereminderAdminPrepareHead()
+function autoreminderAdminPrepareHead()
 {
 	global $langs, $conf;
 
@@ -34,18 +34,18 @@ function invoicereminderAdminPrepareHead()
 	// $extrafields = new ExtraFields($db);
 	// $extrafields->fetch_name_optionals_label('myobject');
 
-	$langs->load("invoicereminder@invoicereminder");
+	$langs->load("autoreminder@autoreminder");
 
 	$h = 0;
 	$head = array();
 
-	$head[$h][0] = dol_buildpath("/invoicereminder/admin/setup.php", 1);
+	$head[$h][0] = dol_buildpath("/autoreminder/admin/setup.php", 1);
 	$head[$h][1] = $langs->trans("Settings");
 	$head[$h][2] = 'settings';
 	$h++;
 
 	/*
-	$head[$h][0] = dol_buildpath("/invoicereminder/admin/myobject_extrafields.php", 1);
+	$head[$h][0] = dol_buildpath("/autoreminder/admin/myobject_extrafields.php", 1);
 	$head[$h][1] = $langs->trans("ExtraFields");
 	$nbExtrafields = (isset($extrafields->attributes['myobject']['label']) && is_countable($extrafields->attributes['myobject']['label'])) ? count($extrafields->attributes['myobject']['label']) : 0;
 	if ($nbExtrafields > 0) {
@@ -54,7 +54,7 @@ function invoicereminderAdminPrepareHead()
 	$head[$h][2] = 'myobject_extrafields';
 	$h++;
 
-	$head[$h][0] = dol_buildpath("/invoicereminder/admin/myobjectline_extrafields.php", 1);
+	$head[$h][0] = dol_buildpath("/autoreminder/admin/myobjectline_extrafields.php", 1);
 	$head[$h][1] = $langs->trans("ExtraFieldsLines");
 	$nbExtrafields = (isset($extrafields->attributes['myobjectline']['label']) && is_countable($extrafields->attributes['myobjectline']['label'])) ? count($extrafields->attributes['myobject']['label']) : 0;
 	if ($nbExtrafields > 0) {
@@ -64,7 +64,7 @@ function invoicereminderAdminPrepareHead()
 	$h++;
 	*/
 
-	$head[$h][0] = dol_buildpath("/invoicereminder/admin/about.php", 1);
+	$head[$h][0] = dol_buildpath("/autoreminder/admin/about.php", 1);
 	$head[$h][1] = $langs->trans("About");
 	$head[$h][2] = 'about';
 	$h++;
@@ -72,14 +72,14 @@ function invoicereminderAdminPrepareHead()
 	// Show more tabs from modules
 	// Entries must be declared in modules descriptor with line
 	//$this->tabs = array(
-	//	'entity:+tabname:Title:@invoicereminder:/invoicereminder/mypage.php?id=__ID__'
+	//	'entity:+tabname:Title:@autoreminder:/autoreminder/mypage.php?id=__ID__'
 	//); // to add new tab
 	//$this->tabs = array(
-	//	'entity:-tabname:Title:@invoicereminder:/invoicereminder/mypage.php?id=__ID__'
+	//	'entity:-tabname:Title:@autoreminder:/autoreminder/mypage.php?id=__ID__'
 	//); // to remove a tab
-	complete_head_from_modules($conf, $langs, null, $head, $h, 'invoicereminder@invoicereminder');
+	complete_head_from_modules($conf, $langs, null, $head, $h, 'autoreminder@autoreminder');
 
-	complete_head_from_modules($conf, $langs, null, $head, $h, 'invoicereminder@invoicereminder', 'remove');
+	complete_head_from_modules($conf, $langs, null, $head, $h, 'autoreminder@autoreminder', 'remove');
 
 	return $head;
 }

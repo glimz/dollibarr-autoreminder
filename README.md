@@ -31,7 +31,7 @@ Les deux fonctionnalités sont déclenchées par une **tâche cron** quotidienne
 
 ### Étape 1 : Télécharger le module
 
-Téléchargez le fichier **[module_invoicereminder-1.0.0.zip](https://framagit.org/Steph501/dolibarr-mod-invoicereminder/-/raw/main/build/module_invoicereminder-1.0.0.zip)**.
+Téléchargez le fichier **[module_autoreminder-1.0.0.zip](https://framagit.org/Steph501/dolibarr-mod-autoreminder/-/raw/main/build/module_autoreminder-1.0.0.zip)**.
 
 ### Étape 2 : Installer le module dans Dolibarr
 
@@ -108,16 +108,16 @@ Le module fonctionne de manière autonome via la tâche cron. À chaque exécuti
 
 Chaque envoi est tracé dans l'agenda de la facture pour éviter les doublons.
 
-> **Vérification** : pour vérifier que le cron fonctionne, allez dans **Accueil > Configuration > Tâches planifiées** et vérifiez que la tâche **InvoiceReminder** est active avec une date de prochaine exécution.
+> **Vérification** : pour vérifier que le cron fonctionne, allez dans **Accueil > Configuration > Tâches planifiées** et vérifiez que la tâche **AutoReminder** est active avec une date de prochaine exécution.
 
-> **Fréquence** : par défaut, la tâche s'exécute une fois par jour. Vous pouvez modifier cette fréquence dans **Accueil > Configuration > Tâches planifiées** en cliquant sur la tâche InvoiceReminder.
+> **Fréquence** : par défaut, la tâche s'exécute une fois par jour. Vous pouvez modifier cette fréquence dans **Accueil > Configuration > Tâches planifiées** en cliquant sur la tâche AutoReminder.
 
 
 ## Installation pour développeurs
 
 ```shell
 cd /chemin/vers/dolibarr/htdocs/custom
-git clone https://framagit.org/Steph501/dolibarr-mod-invoicereminder.git invoicereminder
+git clone https://framagit.org/Steph501/dolibarr-mod-autoreminder.git autoreminder
 ```
 
 Puis activer le module dans l'interface (étape 3).
@@ -125,7 +125,7 @@ Puis activer le module dans l'interface (étape 3).
 
 ## Prérequis
 
-- Dolibarr >= 18.0 (testé jusqu'à 22.0.4)
+- Dolibarr >= 18.0
 - Module Factures activé
 - Au moins un template email de type "Envoi facture" configuré
 

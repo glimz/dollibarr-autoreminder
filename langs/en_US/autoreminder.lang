@@ -1,0 +1,53 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleAutoReminderName'
+ModuleAutoReminderName = Invoice Reminder
+# Module description 'ModuleAutoReminderDesc'
+ModuleAutoReminderDesc = Automatic invoice sending and reminder management. Sends validated invoices by email and schedules automatic reminders for unpaid invoices.
+
+#
+# Admin page
+#
+AutoReminderSetup = Invoice Reminder setup
+Settings = Settings
+AutoReminderSetupPage = Configure automatic invoice sending and reminder settings.
+
+# Section 1 - Sending validated invoices
+AutoReminderSendTitle = Automatic sending of validated invoices
+AutoReminderSendDesc = Automatically sends invoices by email as soon as they are validated. The invoice PDF is attached to the message. Each invoice is sent only once.
+AUTOREMINDER_SEND_ENABLED = Enable automatic sending
+AUTOREMINDER_SEND_TEMPLATE = Email template for sending
+AutoReminderSendTemplateHelp = Select the email template to use when automatically sending validated invoices to customers.
+
+# Section 2 - Reminders for unpaid invoices
+AutoReminderRemindTitle = Reminders for unpaid invoices
+AutoReminderRemindDesc = Automatically sends reminder emails for unpaid invoices, based on the levels configured below.
+AUTOREMINDER_REMIND_ENABLED = Enable automatic reminders
+AutoReminderRemindSettingsSubtitle = General settings
+AUTOREMINDER_REMIND_PARTIAL = Include partially paid invoices
+AutoReminderRemindPartialHelp = If enabled, reminders also apply to invoices that received a partial payment. If disabled, only invoices with no payment received are reminded.
+
+#
+# About page
+#
+About = About
+AutoReminderAbout = About Invoice Reminder
+AutoReminderAboutPage = Invoice Reminder about page
+
+#
+# Home page
+#
+AutoReminderArea = Invoice Reminder
+
+# Section 2 - Reminder levels
+AutoReminderLevelTitle = Reminder levels
+AutoReminderLevelDesc = Configure reminder levels. Each level defines a delay relative to the due date and an email template to send. Positive value = after due date (reminder), negative = before due date (preventive).
+AutoReminderLevelDelay = Delay (days)
+AutoReminderLevelTemplate = Email template
+AutoReminderLevelAdd = Add a level
+AutoReminderLevelConfirmDelete = Confirm deletion of this level?
+AutoReminderLevelNone = No levels configured. Reminders will not be sent.

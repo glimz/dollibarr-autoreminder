@@ -21,9 +21,9 @@
  */
 
 /**
- *	\file       invoicereminder/invoicereminderindex.php
- *	\ingroup    invoicereminder
- *	\brief      Home page of invoicereminder top menu
+ *	\file       autoreminder/autoreminderindex.php
+ *	\ingroup    autoreminder
+ *	\brief      Home page of autoreminder top menu
  */
 
 // Load Dolibarr environment
@@ -72,7 +72,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
  */
 
 // Load translation files required by the page
-$langs->loadLangs(array("invoicereminder@invoicereminder"));
+$langs->loadLangs(array("autoreminder@autoreminder"));
 
 $action = GETPOST('action', 'aZ09');
 
@@ -92,13 +92,13 @@ if (!empty($user->socid) && $user->socid > 0) {
 // Security check (enable the most restrictive one)
 //if ($user->socid > 0) accessforbidden();
 //if ($user->socid > 0) $socid = $user->socid;
-//if (!isModEnabled('invoicereminder')) {
+//if (!isModEnabled('autoreminder')) {
 //	accessforbidden('Module not enabled');
 //}
-//if (! $user->hasRight('invoicereminder', 'myobject', 'read')) {
+//if (! $user->hasRight('autoreminder', 'myobject', 'read')) {
 //	accessforbidden();
 //}
-//restrictedArea($user, 'invoicereminder', 0, 'invoicereminder_myobject', 'myobject', '', 'rowid');
+//restrictedArea($user, 'autoreminder', 0, 'autoreminder_myobject', 'myobject', '', 'rowid');
 //if (empty($user->admin)) {
 //	accessforbidden('Must be admin');
 //}
@@ -118,16 +118,16 @@ if (!empty($user->socid) && $user->socid > 0) {
 $form = new Form($db);
 $formfile = new FormFile($db);
 
-llxHeader("", $langs->trans("InvoiceReminderArea"), '', '', 0, 0, '', '', '', 'mod-invoicereminder page-index');
+llxHeader("", $langs->trans("AutoReminderArea"), '', '', 0, 0, '', '', '', 'mod-autoreminder page-index');
 
-print load_fiche_titre($langs->trans("InvoiceReminderArea"), '', 'invoicereminder.png@invoicereminder');
+print load_fiche_titre($langs->trans("AutoReminderArea"), '', 'autoreminder.png@autoreminder');
 
 print '<div class="fichecenter"><div class="fichethirdleft">';
 
 
 /* BEGIN MODULEBUILDER DRAFT MYOBJECT
 // Draft MyObject
-if (isModEnabled('invoicereminder') && $user->hasRight('invoicereminder', 'read')) {
+if (isModEnabled('autoreminder') && $user->hasRight('autoreminder', 'read')) {
 	$langs->load("orders");
 
 	$sql = "SELECT c.rowid, c.ref, c.ref_client, c.total_ht, c.tva as total_tva, c.total_ttc, s.rowid as socid, s.nom as name, s.client, s.canvas";
@@ -202,9 +202,9 @@ print '</div><div class="fichetwothirdright">';
 
 /* BEGIN MODULEBUILDER LASTMODIFIED MYOBJECT
 // Last modified myobject
-if (isModEnabled('invoicereminder') && $user->hasRight('invoicereminder', 'read')) {
+if (isModEnabled('autoreminder') && $user->hasRight('autoreminder', 'read')) {
 	$sql = "SELECT s.rowid, s.ref, s.label, s.date_creation, s.tms";
-	$sql.= " FROM ".$db->prefix()."invoicereminder_myobject as s";
+	$sql.= " FROM ".$db->prefix()."autoreminder_myobject as s";
 	$sql.= " WHERE s.entity IN (".getEntity($myobjectstatic->element).")";
 	//if ($socid)	$sql.= " AND s.rowid = $socid";
 	$sql .= " ORDER BY s.tms DESC";

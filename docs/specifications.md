@@ -1,4 +1,4 @@
-# InvoiceReminder - Specifications MVP
+# AutoReminder - Specifications MVP
 
 ## F1 - Envoi automatique des factures validees
 
@@ -16,13 +16,13 @@
 - **Declencheur** : cron quotidien
 - **Cible** : factures impayees dont le delai est depasse
 - **Date de reference** : date d'echeance si elle existe, sinon date de facturation
-- **Niveaux** : table `dlbrr_invoicereminder_level`
+- **Niveaux** : table `dlbrr_autoreminder_level`
   - 1 palier = 1 delai (jours) + 1 template email Dolibarr
   - Nombre illimite de paliers configurables
   - Pas de palier par defaut : si table vide, pas de relance
 - **Destinataire** : meme logique de priorite que F1
 - **Contenu** : template email specifique au palier + PDF joint
-- **Tracabilite** : agendaevent par niveau de relance (code = AC_INVOICEREMINDER_REMIND_N)
+- **Tracabilite** : agendaevent par niveau de relance (code = AC_AUTOREMINDER_REMIND_N)
 - **Option** : inclure ou non les factures partiellement payees
 
 ## Setup du module

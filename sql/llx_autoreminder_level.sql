@@ -5,7 +5,7 @@
 -- the Free Software Foundation, either version 3 of the License, or
 -- (at your option) any later version.
 
-CREATE TABLE llx_invoicereminder_level(
+CREATE TABLE llx_autoreminder_level(
     rowid INTEGER AUTO_INCREMENT PRIMARY KEY,
     entity INTEGER DEFAULT 1 NOT NULL,
     delay_days INTEGER NOT NULL,

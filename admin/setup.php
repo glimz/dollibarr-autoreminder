@@ -18,9 +18,9 @@
  */
 
 /**
- * \file    invoicereminder/admin/setup.php
- * \ingroup invoicereminder
- * \brief   InvoiceReminder setup page.
+ * \file    autoreminder/admin/setup.php
+ * \ingroup autoreminder
+ * \brief   AutoReminder setup page.
  */
 
 // Load Dolibarr environment
@@ -58,7 +58,7 @@ if (!$res) {
 // Libraries
 require_once DOL_DOCUMENT_ROOT."/core/lib/admin.lib.php";
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formmail.class.php';
-require_once '../lib/invoicereminder.lib.php';
+require_once '../lib/autoreminder.lib.php';
 
 /**
  * @var Conf $conf
@@ -69,11 +69,11 @@ require_once '../lib/invoicereminder.lib.php';
  */
 
 // Translations
-$langs->loadLangs(array("admin", "mails", "invoicereminder@invoicereminder"));
+$langs->loadLangs(array("admin", "mails", "autoreminder@autoreminder"));
 
 // Initialize a technical object to manage hooks of page. Note that conf->hooks_modules contains an array of hook context
 /** @var HookManager $hookmanager */
-$hookmanager->initHooks(array('invoiceremindersetup', 'globalsetup'));
+$hookmanager->initHooks(array('autoremindersetup', 'globalsetup'));
 
 // Parameters
 $action = GETPOST('action', 'aZ09');
@@ -97,7 +97,7 @@ if (!$user->admin) {
 
 // Action : Sauver le template d'envoi
 if ($action == 'updatesendtemplate' && !empty($user->admin)) {
-	dolibarr_set_const($db, 'INVOICEREMINDER_SEND_TEMPLATE', GETPOSTINT('INVOICEREMINDER_SEND_TEMPLATE'), 'chaine', 0, '', $conf->entity);
+	dolibarr_set_const($db, 'AUTOREMINDER_SEND_TEMPLATE', GETPOSTINT('AUTOREMINDER_SEND_TEMPLATE'), 'chaine', 0, '', $conf->entity);
 	setEventMessages($langs->trans("RecordSaved"), null, 'mesgs');
 }
 
@@ -107,13 +107,13 @@ if ($action == 'addlevel' && !empty($user->admin)) {
 	$fk_email_template = GETPOSTINT('fk_email_template');
 
 	if (empty($delay_days) && $delay_days !== 0) {
-		setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("InvoiceReminderLevelDelay")), null, 'errors');
+		setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("AutoReminderLevelDelay")), null, 'errors');
 	} elseif (empty($fk_email_template)) {
-		setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("InvoiceReminderLevelTemplate")), null, 'errors');
+		setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("AutoReminderLevelTemplate")), null, 'errors');
 	} else {
 		// Calculer la position (max + 1)
 		$position = 0;
-		$sqlpos = "SELECT MAX(position) as maxpos FROM ".MAIN_DB_PREFIX."invoicereminder_level WHERE entity = ".((int) $conf->entity);
+		$sqlpos = "SELECT MAX(position) as maxpos FROM ".MAIN_DB_PREFIX."autoreminder_level WHERE entity = ".((int) $conf->entity);
 		$respos = $db->query($sqlpos);
 		if ($respos) {
 			$objpos = $db->fetch_object($respos);
@@ -122,7 +122,7 @@ if ($action == 'addlevel' && !empty($user->admin)) {
 			}
 		}
 
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."invoicereminder_level (entity, delay_days, fk_email_template, position, active)";
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."autoreminder_level (entity, delay_days, fk_email_template, position, active)";
 		$sql .= " VALUES (".((int) $conf->entity).", ".((int) $delay_days).", ".((int) $fk_email_template).", ".((int) $position).", 1)";
 
 		$result = $db->query($sql);
@@ -138,7 +138,7 @@ if ($action == 'addlevel' && !empty($user->admin)) {
 if ($action == 'deletelevel' && !empty($user->admin)) {
 	$levelid = GETPOSTINT('levelid');
 	if (!empty($levelid)) {
-		$sql = "DELETE FROM ".MAIN_DB_PREFIX."invoicereminder_level WHERE rowid = ".((int) $levelid)." AND entity = ".((int) $conf->entity);
+		$sql = "DELETE FROM ".MAIN_DB_PREFIX."autoreminder_level WHERE rowid = ".((int) $levelid)." AND entity = ".((int) $conf->entity);
 		$result = $db->query($sql);
 		if ($result) {
 			setEventMessages($langs->trans("RecordDeleted"), null, 'mesgs');
@@ -158,9 +158,9 @@ $action = 'edit';
 $form = new Form($db);
 
 $help_url = '';
-$title = "InvoiceReminderSetup";
+$title = "AutoReminderSetup";
 
-llxHeader('', $langs->trans($title), $help_url, '', 0, 0, '', '', '', 'mod-invoicereminder page-admin');
+llxHeader('', $langs->trans($title), $help_url, '', 0, 0, '', '', '', 'mod-autoreminder page-admin');
 
 // Subheader
 $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1').'">'.$langs->trans("BackToModuleList").'</a>';
@@ -168,11 +168,11 @@ $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/module
 print load_fiche_titre($langs->trans($title), $linkback, 'title_setup');
 
 // Configuration header
-$head = invoicereminderAdminPrepareHead();
-print dol_get_fiche_head($head, 'settings', $langs->trans($title), -1, "invoicereminder@invoicereminder");
+$head = autoreminderAdminPrepareHead();
+print dol_get_fiche_head($head, 'settings', $langs->trans($title), -1, "autoreminder@autoreminder");
 
 // Setup page goes here
-echo '<span class="opacitymedium">'.$langs->trans("InvoiceReminderSetupPage").'</span><br><br>';
+echo '<span class="opacitymedium">'.$langs->trans("AutoReminderSetupPage").'</span><br><br>';
 
 
 // Charger les templates email disponibles (utilisé par Bloc 1 et Bloc 2)
@@ -186,8 +186,8 @@ if (!empty($formmail->lines_model)) {
 }
 
 // Bloc 1 : Envoi automatique des factures validées
-print load_fiche_titre($langs->trans("InvoiceReminderSendTitle"), '', '');
-print '<span class="opacitymedium">'.$langs->trans("InvoiceReminderSendDesc").'</span><br><br>';
+print load_fiche_titre($langs->trans("AutoReminderSendTitle"), '', '');
+print '<span class="opacitymedium">'.$langs->trans("AutoReminderSendDesc").'</span><br><br>';
 
 print '<table class="noborder centpercent">';
 print '<tr class="liste_titre">';
@@ -196,17 +196,17 @@ print '<td>'.$langs->trans("Value").'</td>';
 print '</tr>';
 
 print '<tr class="oddeven">';
-print '<td>'.$langs->trans("INVOICEREMINDER_SEND_ENABLED").'</td>';
-print '<td>'.ajax_constantonoff('INVOICEREMINDER_SEND_ENABLED').'</td>';
+print '<td>'.$langs->trans("AUTOREMINDER_SEND_ENABLED").'</td>';
+print '<td>'.ajax_constantonoff('AUTOREMINDER_SEND_ENABLED').'</td>';
 print '</tr>';
 
 print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
 print '<input type="hidden" name="token" value="'.newToken().'">';
 print '<input type="hidden" name="action" value="updatesendtemplate">';
 print '<tr class="oddeven">';
-print '<td>'.$form->textwithpicto($langs->trans("INVOICEREMINDER_SEND_TEMPLATE"), $langs->trans("InvoiceReminderSendTemplateHelp")).'</td>';
+print '<td>'.$form->textwithpicto($langs->trans("AUTOREMINDER_SEND_TEMPLATE"), $langs->trans("AutoReminderSendTemplateHelp")).'</td>';
 print '<td>';
-print $form->selectarray('INVOICEREMINDER_SEND_TEMPLATE', $templateList, getDolGlobalString('INVOICEREMINDER_SEND_TEMPLATE'), 1, 0, 0, '', 0, 0, 0, '', 'minwidth200');
+print $form->selectarray('AUTOREMINDER_SEND_TEMPLATE', $templateList, getDolGlobalString('AUTOREMINDER_SEND_TEMPLATE'), 1, 0, 0, '', 0, 0, 0, '', 'minwidth200');
 print ' <input type="submit" class="button smallpaddingimp" value="'.$langs->trans("Modify").'">';
 print '</td>';
 print '</tr>';
@@ -216,12 +216,12 @@ print '</table>';
 print '<br>';
 
 // Bloc 2 : Relance des factures impayées
-print load_fiche_titre($langs->trans("InvoiceReminderRemindTitle"), '', '');
-print '<span class="opacitymedium">'.$langs->trans("InvoiceReminderRemindDesc").'</span><br><br>';
+print load_fiche_titre($langs->trans("AutoReminderRemindTitle"), '', '');
+print '<span class="opacitymedium">'.$langs->trans("AutoReminderRemindDesc").'</span><br><br>';
 
 // Charger les paliers existants
 $sql = "SELECT rowid, delay_days, fk_email_template, position";
-$sql .= " FROM ".MAIN_DB_PREFIX."invoicereminder_level";
+$sql .= " FROM ".MAIN_DB_PREFIX."autoreminder_level";
 $sql .= " WHERE entity = ".((int) $conf->entity);
 $sql .= " AND active = 1";
 $sql .= " ORDER BY delay_days ASC";
@@ -231,27 +231,27 @@ print '<table class="noborder centpercent">';
 
 // --- Sous-section : Paramètres généraux ---
 print '<tr class="liste_titre">';
-print '<td colspan="3">'.$langs->trans("InvoiceReminderRemindSettingsSubtitle").'</td>';
+print '<td colspan="3">'.$langs->trans("AutoReminderRemindSettingsSubtitle").'</td>';
 print '</tr>';
 
 print '<tr class="oddeven">';
-print '<td>'.$langs->trans("INVOICEREMINDER_REMIND_ENABLED").'</td>';
-print '<td colspan="2">'.ajax_constantonoff('INVOICEREMINDER_REMIND_ENABLED').'</td>';
+print '<td>'.$langs->trans("AUTOREMINDER_REMIND_ENABLED").'</td>';
+print '<td colspan="2">'.ajax_constantonoff('AUTOREMINDER_REMIND_ENABLED').'</td>';
 print '</tr>';
 
 print '<tr class="oddeven">';
-print '<td>'.$form->textwithpicto($langs->trans("INVOICEREMINDER_REMIND_PARTIAL"), $langs->trans("InvoiceReminderRemindPartialHelp")).'</td>';
-print '<td colspan="2">'.ajax_constantonoff('INVOICEREMINDER_REMIND_PARTIAL').'</td>';
+print '<td>'.$form->textwithpicto($langs->trans("AUTOREMINDER_REMIND_PARTIAL"), $langs->trans("AutoReminderRemindPartialHelp")).'</td>';
+print '<td colspan="2">'.ajax_constantonoff('AUTOREMINDER_REMIND_PARTIAL').'</td>';
 print '</tr>';
 
 // --- Sous-section : Paliers de relance ---
 print '<tr class="liste_titre">';
-print '<td>'.$langs->trans("InvoiceReminderLevelDelay").'</td>';
-print '<td>'.$langs->trans("InvoiceReminderLevelTemplate").'</td>';
+print '<td>'.$langs->trans("AutoReminderLevelDelay").'</td>';
+print '<td>'.$langs->trans("AutoReminderLevelTemplate").'</td>';
 print '<td class="right">'.$langs->trans("Action").'</td>';
 print '</tr>';
 
-print '<tr class="oddeven"><td colspan="3">'.$form->textwithpicto($langs->trans("InvoiceReminderLevelDelay"), $langs->trans("InvoiceReminderLevelDesc")).'</td></tr>';
+print '<tr class="oddeven"><td colspan="3">'.$form->textwithpicto($langs->trans("AutoReminderLevelDelay"), $langs->trans("AutoReminderLevelDesc")).'</td></tr>';
 
 // Ligne d'ajout
 print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
@@ -262,7 +262,7 @@ print '<td><input type="number" name="delay_days" class="flat width75" required>
 print '<td>';
 print $form->selectarray('fk_email_template', $templateList, '', 1, 0, 0, '', 0, 0, 0, '', 'minwidth200');
 print '</td>';
-print '<td class="right"><input type="submit" class="button button-add" value="'.dol_escape_htmltag($langs->trans("InvoiceReminderLevelAdd")).'"></td>';
+print '<td class="right"><input type="submit" class="button button-add" value="'.dol_escape_htmltag($langs->trans("AutoReminderLevelAdd")).'"></td>';
 print '</tr>';
 print '</form>';
 
@@ -270,14 +270,14 @@ print '</form>';
 if ($resql) {
 	$num = $db->num_rows($resql);
 	if ($num == 0) {
-		print '<tr class="oddeven"><td colspan="3" class="opacitymedium">'.$langs->trans("InvoiceReminderLevelNone").'</td></tr>';
+		print '<tr class="oddeven"><td colspan="3" class="opacitymedium">'.$langs->trans("AutoReminderLevelNone").'</td></tr>';
 	} else {
 		while ($obj = $db->fetch_object($resql)) {
 			print '<tr class="oddeven">';
 			print '<td>'.$obj->delay_days.' '.$langs->trans("days").'</td>';
 			print '<td>'.(isset($templateList[$obj->fk_email_template]) ? $templateList[$obj->fk_email_template] : '<span class="error">'.$langs->trans("Deleted").' (ID '.$obj->fk_email_template.')</span>').'</td>';
 			print '<td class="right">';
-			print '<a class="reposition" href="'.$_SERVER["PHP_SELF"].'?action=deletelevel&token='.newToken().'&levelid='.$obj->rowid.'" onclick="return confirm(\''.dol_escape_js($langs->trans("InvoiceReminderLevelConfirmDelete")).'\');">';
+			print '<a class="reposition" href="'.$_SERVER["PHP_SELF"].'?action=deletelevel&token='.newToken().'&levelid='.$obj->rowid.'" onclick="return confirm(\''.dol_escape_js($langs->trans("AutoReminderLevelConfirmDelete")).'\');">';
 			print img_picto($langs->trans("Delete"), 'delete');
 			print '</a>';
 			print '</td>';
