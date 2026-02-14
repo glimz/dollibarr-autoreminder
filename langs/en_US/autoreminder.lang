@@ -5,14 +5,14 @@
 #
 
 # Module label 'ModuleAutoReminderName'
-ModuleAutoReminderName = Invoice Reminder
+ModuleAutoReminderName = Auto Reminder
 # Module description 'ModuleAutoReminderDesc'
-ModuleAutoReminderDesc = Automatic invoice sending and reminder management. Sends validated invoices by email and schedules automatic reminders for unpaid invoices.
+ModuleAutoReminderDesc = Automatic sending and reminder management for business documents. Currently: invoices (auto-send on validation and configurable reminder levels for unpaid invoices).
 
 #
 # Admin page
 #
-AutoReminderSetup = Invoice Reminder setup
+AutoReminderSetup = Auto Reminder setup
 Settings = Settings
 AutoReminderSetupPage = Configure automatic invoice sending and reminder settings.
 
@@ -35,13 +35,13 @@ AutoReminderRemindPartialHelp = If enabled, reminders also apply to invoices tha
 # About page
 #
 About = About
-AutoReminderAbout = About Invoice Reminder
-AutoReminderAboutPage = Invoice Reminder about page
+AutoReminderAbout = About Auto Reminder
+AutoReminderAboutPage = Auto Reminder about page
 
 #
 # Home page
 #
-AutoReminderArea = Invoice Reminder
+AutoReminderArea = Auto Reminder
 
 # Section 2 - Reminder levels
 AutoReminderLevelTitle = Reminder levels

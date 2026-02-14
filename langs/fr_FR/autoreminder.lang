@@ -5,14 +5,14 @@
 #
 
 # Module label 'ModuleAutoReminderName'
-ModuleAutoReminderName = Relance Factures
+ModuleAutoReminderName = Relance Automatique
 # Module description 'ModuleAutoReminderDesc'
-ModuleAutoReminderDesc = Envoi automatique des factures et gestion des relances. Envoie les factures validées par email et planifie les relances automatiques pour les factures impayées.
+ModuleAutoReminderDesc = Envoi et relance automatiques de documents commerciaux. Actuellement : factures (envoi à la validation et relance des impayés par paliers configurables).
 
 #
 # Admin page
 #
-AutoReminderSetup = Configuration Relance Factures
+AutoReminderSetup = Configuration Relance Automatique
 Settings = Paramètres
 AutoReminderSetupPage = Configurez l'envoi automatique des factures et les paramètres de relance.
 
@@ -35,13 +35,13 @@ AutoReminderRemindPartialHelp = Si activé, les relances concernent aussi les fa
 # About page
 #
 About = À propos
-AutoReminderAbout = À propos de Relance Factures
-AutoReminderAboutPage = Page à propos de Relance Factures
+AutoReminderAbout = À propos de Relance Automatique
+AutoReminderAboutPage = Page à propos de Relance Automatique
 
 #
 # Home page
 #
-AutoReminderArea = Relance Factures
+AutoReminderArea = Relance Automatique
 
 # Section 2 - Paliers de relance
 AutoReminderLevelTitle = Paliers de relance
