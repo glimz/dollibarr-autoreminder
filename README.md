@@ -136,4 +136,4 @@ GPLv3 ou (à votre choix) toute version ultérieure. Voir le fichier [COPYING](C
 
 ## Auteur
 
-Stéphane Mallet - <compta@stephane-mallet.com>
+Stéphane Mallet - <contact@stephane-mallet.fr>
