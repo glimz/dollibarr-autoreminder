@@ -9,6 +9,7 @@ Module Dolibarr pour l'envoi automatique des factures et la relance des impayés
 - Envoie automatiquement par email les factures dès leur validation
 - PDF de la facture en pièce jointe
 - Template email Dolibarr configurable
+- Sélection du template selon la langue par défaut du tiers
 - Anti-doublon : chaque facture n'est envoyée qu'une seule fois
 - Résolution intelligente du destinataire : contact de facturation > contact du tiers > email du tiers
 
@@ -16,6 +17,7 @@ Module Dolibarr pour l'envoi automatique des factures et la relance des impayés
 
 - Relance automatique basée sur des paliers configurables
 - Chaque palier définit un délai (en jours) et un template email
+- Sélection du template selon la langue par défaut du tiers
 - Nombre illimité de paliers
 - Support des délais négatifs (relance préventive avant échéance)
 - Option pour inclure ou exclure les factures partiellement payées
@@ -63,6 +65,16 @@ Avant de configurer le module, vous devez créer les modèles d'email qui seront
      - "Rappel amical" (relance préventive)
      - "Relance formelle" (première relance)
      - "Mise en demeure" (dernière relance)
+4. Si vous utilisez plusieurs langues :
+   - créez une variante par langue avec le même libellé fonctionnel
+   - renseignez la langue du modèle dans Dolibarr
+   - renseignez la langue par défaut sur le tiers client
+
+Exemple :
+- `Friendly reminder` en `en_US`
+- `Friendly reminder` en `de_DE`
+
+Le module choisira alors la variante qui correspond à la langue par défaut du tiers, avec repli sur le modèle configuré si aucune variante n'existe.
 
 > **Astuce** : dans le corps du mail, vous pouvez utiliser les variables de substitution Dolibarr (`__REF__`, `__AMOUNT__`, `__CUSTOMER_NAME__`, etc.).
 

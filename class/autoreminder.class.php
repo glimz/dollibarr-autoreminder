@@ -319,8 +319,18 @@ class AutoReminder
 	{
 		global $conf, $langs, $user;
 
+		// Load thirdparty first so we can reuse its default language for template lookup.
+		$facture->fetch_thirdparty();
+
+		$outputlangs = $langs;
+		if (getDolGlobalInt('MAIN_MULTILANGS') && !empty($facture->thirdparty->default_lang)) {
+			$outputlangs = new Translate('', $conf);
+			$outputlangs->setDefaultLang($facture->thirdparty->default_lang);
+			$outputlangs->loadLangs(array('main', 'bills', 'mails'));
+		}
+
 		$formmail = new FormMail($this->db);
-		$arraymessage = $formmail->getEMailTemplate(
+		$basemessage = $formmail->getEMailTemplate(
 			$this->db,
 			'facture_send',
 			$user,
@@ -328,21 +338,37 @@ class AutoReminder
 			(int) $templateId
 		);
 
-		if (empty($arraymessage) || empty($arraymessage->content)) {
+		if (empty($basemessage) || empty($basemessage->content)) {
 			dol_syslog(__METHOD__." Template ".$templateId." not found or empty", LOG_ERR);
 			return null;
+		}
+
+		$arraymessage = $basemessage;
+
+		// When translated variants share the same label, prefer the recipient language.
+		if (!empty($basemessage->label) && is_object($outputlangs) && !empty($outputlangs->defaultlang)) {
+			$localizedmessage = $formmail->getEMailTemplate(
+				$this->db,
+				'facture_send',
+				$user,
+				$outputlangs,
+				0,
+				1,
+				$basemessage->label
+			);
+
+			if (!empty($localizedmessage) && !empty($localizedmessage->content)) {
+				$arraymessage = $localizedmessage;
+			}
 		}
 
 		$subject = $arraymessage->topic;
 		$body = $arraymessage->content;
 
-		// Charger le tiers dans l'objet facture pour getCommonSubstitutionArray
-		$facture->fetch_thirdparty();
-
-		// Substitutions natives Dolibarr (gère __REF__, __AMOUNT_FORMATED__, __THIRDPARTY_NAME__, __USER_SIGNATURE__, etc.)
-		$substitutionarray = getCommonSubstitutionArray($langs, 0, null, $facture);
+		// Use the recipient language for substitutions as well.
+		$substitutionarray = getCommonSubstitutionArray($outputlangs, 0, null, $facture);
 		$substitutionarray['__CONTACTCIVNAME__'] = $recipient['name'];
-		complete_substitutions_array($substitutionarray, $langs, $facture);
+		complete_substitutions_array($substitutionarray, $outputlangs, $facture);
 
 		$subject = make_substitutions($subject, $substitutionarray);
 		$body = make_substitutions($body, $substitutionarray);

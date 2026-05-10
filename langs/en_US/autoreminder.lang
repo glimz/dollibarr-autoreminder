@@ -21,7 +21,7 @@ AutoReminderSendTitle = Automatic sending of validated invoices
 AutoReminderSendDesc = Automatically sends invoices by email as soon as they are validated. The invoice PDF is attached to the message. Each invoice is sent only once.
 AUTOREMINDER_SEND_ENABLED = Enable automatic sending
 AUTOREMINDER_SEND_TEMPLATE = Email template for sending
-AutoReminderSendTemplateHelp = Select the email template to use when automatically sending validated invoices to customers.
+AutoReminderSendTemplateHelp = Select the base email template used when automatically sending validated invoices. If translated templates share the same label, the customer default language is used to pick the matching variant.
 
 # Section 2 - Reminders for unpaid invoices
 AutoReminderRemindTitle = Reminders for unpaid invoices
@@ -45,7 +45,7 @@ AutoReminderArea = Auto Reminder
 
 # Section 2 - Reminder levels
 AutoReminderLevelTitle = Reminder levels
-AutoReminderLevelDesc = Configure reminder levels. Each level defines a delay relative to the due date and an email template to send. Positive value = after due date (reminder), negative = before due date (preventive).
+AutoReminderLevelDesc = Configure reminder levels. Each level defines a delay relative to the due date and an email template to send. Positive value = after due date (reminder), negative = before due date (preventive). If translated templates share the same label, the customer default language is used to pick the matching variant.
 AutoReminderLevelDelay = Delay (days)
 AutoReminderLevelTemplate = Email template
 AutoReminderLevelAdd = Add a level
