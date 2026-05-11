@@ -404,9 +404,11 @@ class AutoReminder
 			$joursDepasses = (int) round((dol_now() - $dateRef) / 86400);
 
 			// Parcourir les paliers (ordre croissant delay_days)
-			foreach ($levels as $level) {
-				if ($level->delay_days > $joursDepasses) {
-					break;
+			$levelCount = count($levels);
+			foreach ($levels as $index => $level) {
+				$nextDelayDays = ($index + 1 < $levelCount) ? (int) $levels[$index + 1]->delay_days : null;
+				if (!$this->isReminderLevelDue((int) $level->delay_days, $nextDelayDays, $joursDepasses)) {
+					continue;
 				}
 
 				$actionCode = self::ACTION_REMIND_PREFIX.$level->rowid;
@@ -472,6 +474,43 @@ class AutoReminder
 
 		$this->output .= "F2: ".$sent." reminder(s) sent.\n";
 		return $sent;
+	}
+
+	/**
+	 * Check if a reminder level matches the current due-date offset.
+	 *
+	 * @param int      $delayDays     Reminder offset in days relative to due date
+	 * @param int|null $nextDelayDays Next configured reminder offset, if any
+	 * @param int      $daysFromDue   Signed number of days from the due date
+	 * @return bool True if this level should be sent now
+	 */
+	private function isReminderLevelDue($delayDays, $nextDelayDays, $daysFromDue)
+	{
+		if ($daysFromDue < $delayDays) {
+			return false;
+		}
+
+		// Preventive reminders must stay before the due date.
+		if ($delayDays < 0) {
+			if ($daysFromDue >= 0) {
+				return false;
+			}
+
+			if ($nextDelayDays !== null) {
+				$upperBound = min($nextDelayDays, 0);
+				if ($daysFromDue >= $upperBound) {
+					return false;
+				}
+			}
+
+			return true;
+		}
+
+		if ($nextDelayDays !== null && $daysFromDue >= $nextDelayDays) {
+			return false;
+		}
+
+		return true;
 	}
 
 	/**
